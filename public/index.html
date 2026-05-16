@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>유치원 역할놀이 AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel" aria-labelledby="app-title">
+        <div class="sky" aria-hidden="true">
+          <span class="cloud cloud-one"></span>
+          <span class="cloud cloud-two"></span>
+          <span class="sun"></span>
+        </div>
+
+        <div class="heading">
+          <p class="badge" id="modelBadge">Realtime Voice AI</p>
+          <h1 id="app-title">유치원 역할놀이 AI</h1>
+          <p>친구야, 오늘은 어떤 놀이를 해볼까?</p>
+        </div>
+
+        <form id="roleplayForm" class="controls">
+          <fieldset>
+            <legend>역할놀이 주제</legend>
+            <div class="topic-grid" id="topicGrid">
+              <label class="topic-card selected" data-topic-card>
+                <input type="radio" name="topic" value="hospital" checked />
+                <span class="topic-illustration hospital" aria-hidden="true"></span>
+                <span class="topic-name">병원놀이</span>
+              </label>
+              <label class="topic-card" data-topic-card>
+                <input type="radio" name="topic" value="picnic" />
+                <span class="topic-illustration picnic" aria-hidden="true"></span>
+                <span class="topic-name">소꿉놀이</span>
+              </label>
+              <label class="topic-card" data-topic-card>
+                <input type="radio" name="topic" value="cafe" />
+                <span class="topic-illustration cafe" aria-hidden="true"></span>
+                <span class="topic-name">커피숍놀이</span>
+              </label>
+              <label class="topic-card" data-topic-card>
+                <input type="radio" name="topic" value="salon" />
+                <span class="topic-illustration salon" aria-hidden="true"></span>
+                <span class="topic-name">미장원놀이</span>
+              </label>
+              <label class="topic-card" data-topic-card>
+                <input type="radio" name="topic" value="shoe" />
+                <span class="topic-illustration shoe" aria-hidden="true"></span>
+                <span class="topic-name">신발가게 놀이</span>
+              </label>
+              <label class="topic-card" data-topic-card>
+                <input type="radio" name="topic" value="chef" />
+                <span class="topic-illustration chef" aria-hidden="true"></span>
+                <span class="topic-name">식당 요리사 놀이</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>목소리 선택</legend>
+            <div class="voice-switch" role="radiogroup" aria-label="목소리 선택">
+              <label class="voice-card selected" data-voice-card>
+                <input type="radio" name="voiceStyle" value="calm" checked />
+                <span class="voice-mark" aria-hidden="true">♡</span>
+                <span>다정한 목소리</span>
+              </label>
+              <label class="voice-card" data-voice-card>
+                <input type="radio" name="voiceStyle" value="energetic" />
+                <span class="voice-mark" aria-hidden="true">★</span>
+                <span>활기찬 목소리</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="start-button" id="startButton" type="submit">
+            역할놀이 시작하기
+          </button>
+        </form>
+
+        <section class="playroom" id="playroom" hidden>
+          <div class="status-card">
+            <div class="pulse" aria-hidden="true"></div>
+            <div>
+              <p id="statusText">연결 준비 중</p>
+              <strong id="sceneTitle">역할놀이</strong>
+            </div>
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+          <div class="play-actions">
+            <button type="button" id="muteButton">마이크 끄기</button>
+            <button type="button" id="stopButton">끝내기</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

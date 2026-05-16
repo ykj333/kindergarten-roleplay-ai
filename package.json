@@ -1,0 +1,14 @@
+{
+  "name": "kindergarten-roleplay-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kindergarten voice roleplay app using OpenAI Realtime.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev:netlify": "netlify dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
